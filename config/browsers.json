@@ -1,0 +1,33 @@
+{
+  "_说明": "请复制本示例为 browsers.json 并改成本机配置。不要提交浏览器个人资料、Cookie、登录态或令牌。",
+  "active": "ego",
+  "fallback_order": ["ego", "chrome", "builtin"],
+  "fallback_after_blocks": 2,
+  "backends": {
+    "builtin": {
+      "type": "builtin",
+      "description": "Codex 内置浏览器（仅当环境支持时使用）"
+    },
+    "ego": {
+      "type": "ego-cli",
+      "description": "桌面 ego lite，使用用户自己的已登录会话",
+      "cli": "ego-browser",
+      "script_dir": "C:/Users/你的用户名/ego-kalodata"
+    },
+    "chrome": {
+      "type": "cdp",
+      "description": "独立 Chrome 配置，通过 CDP 连接",
+      "exe": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "port": 9223,
+      "profile_dir": "C:/Users/你的用户名/kalodata-chrome-profile"
+    }
+  },
+  "output_dir": "./outputs/kalodata",
+  "defaults": {
+    "market": "VN",
+    "date_range": "过去30天",
+    "sort_by": "成交金额",
+    "top_n": 20,
+    "delay_seconds": [3, 6]
+  }
+}
